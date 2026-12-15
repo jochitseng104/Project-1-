@@ -76,8 +76,8 @@ The current rescheduler is a local rule-based preview, not a connected AI model.
 ## Report links
 
 - GitHub repository: <https://github.com/jochitseng104/Project-1->
-- GitHub Pages URL after Pages is enabled and the first deployment succeeds: <https://jochitseng104.github.io/Project-1-/>
-- Pages is not active yet. In the repository, open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, and save. Wait for the Pages deployment to succeed before reporting the Pages URL as live.
+- GitHub Pages: <https://jochitseng104.github.io/Project-1-/>
+- GitHub Repo: <https://github.com/jochitseng104/Project-1->
 
 ## Research sources to use in the app
 

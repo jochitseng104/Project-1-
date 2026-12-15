@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173f35">
-  <title>JD Compass｜五年升學導航</title>
+  <title>JD Compass｜2027–2032 升學規劃</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,11 +13,11 @@
     <a class="brand" href="#overview" aria-label="JD Compass 首頁"><span class="brand-mark">J</span><span><b>JD Compass</b><small>LAW SCHOOL PLANNER</small></span></a>
     <div class="nav-label">規劃中心</div>
     <button class="nav-item active" data-view="overview"><span>◫</span>總覽</button>
-    <button class="nav-item" data-view="roadmap"><span>↗</span>五年路線圖</button>
+    <button class="nav-item" data-view="roadmap"><span>↗</span>升學路線圖</button>
     <button class="nav-item" data-view="applications"><span>▤</span>申請管理</button>
     <button class="nav-item" data-view="finance"><span>＄</span>財務規劃</button>
     <button class="nav-item" data-view="schools"><span>⌂</span>學校比較 <i id="schoolNavCount">14</i></button>
-    <div class="sidebar-bottom"><div class="notice-mini"><b>下一步</b><p>每一段延誤，都可以重新安排。保持前進即可。</p></div><div class="user-row"><span class="user-avatar">曾</span><span><b>若棋</b><small>JD 申請規劃</small></span><button id="exportBtn" title="匯出備份">↥</button></div></div>
+    <div class="sidebar-bottom"><div class="notice-mini"><b>下一步</b><p>每一段延誤，都可以重新安排。保持前進即可。</p></div><div class="user-row"><span class="user-avatar">曾</span><span><b>若棋</b><small>LLM／JD 升學規劃</small></span><button id="exportBtn" title="匯出備份">↥</button></div></div>
   </aside>
   <main class="main">
     <header class="topbar"><div><div class="overline">個人升學工作區　/　JD TRACK</div><h1 id="viewTitle">早安，若棋</h1></div><div class="top-actions"><span class="mode-badge" id="modeBadge"><i></i>本機資料</span><button class="button button-quiet" id="authButton">設定 Firebase</button><button class="button button-quiet" id="addTaskTop">＋ 新增任務</button><button class="avatar-small" aria-label="使用者">曾</button></div></header>
@@ -27,7 +27,7 @@
       <div class="stats" id="overviewStats"></div>
       <div class="main-grid">
         <div class="column">
-          <section class="card roadmap-preview"><div class="card-head"><div><h2>五年升學路線</h2><p>從能力準備到申請入學，循序推進</p></div><button class="link-button" data-goto="roadmap">完整路線　→</button></div><div class="year-strip" id="yearStrip"></div><div class="stage-detail" id="stageDetail"></div></section>
+          <section class="card roadmap-preview"><div class="card-head"><div><h2>2027–2032 升學路線</h2><p>從能力準備到申請入學，循序推進</p></div><button class="link-button" data-goto="roadmap">完整路線　→</button></div><div class="year-strip" id="yearStrip"></div><div class="stage-detail" id="stageDetail"></div></section>
           <section class="card task-card"><div class="card-head"><div><h2>近期重要任務</h2><p>先做最能推動目標的一件事</p></div><button class="link-button" data-goto="applications">申請清單　→</button></div><div id="upcomingTasks" class="task-list"></div></section>
         </div>
         <aside class="column side-column">
@@ -44,7 +44,7 @@
 
     <section class="view" id="view-finance"><div class="page-heading"><div><span class="overline">FUNDING YOUR U.S. STUDY</span><h2>赴美留學財務規劃</h2><p>比較 2032 Yale Law LLM 與美國 JD 的學費、生活費、獎學金及資金缺口。</p></div><button class="button button-primary" id="saveFinance">儲存預算</button></div><div class="finance-grid"><section class="card finance-card"><div class="card-head"><div><h2>赴美留學預算</h2><p>以美元估算，可隨研究結果更新</p></div><span class="pill">可自行修改</span></div><div id="financeFields" class="finance-fields"></div><div class="finance-total"><span>預估總費用</span><b id="financeGrandTotal">US$0</b></div></section><section class="card fund-card"><div class="card-head"><div><h2>資金來源</h2><p>獎學金、存款或其他資助</p></div><button class="link-button" id="addFunding">＋ 新增來源</button></div><div id="fundingList"></div><div class="fund-gap"><span>預估資金缺口</span><b id="fundGap">US$0</b></div><p class="fine-print">此頁只做個人預算整理，不提供貸款、簽證或稅務建議。學校學費與資助政策請以官方資料為準。</p></section></div><section class="card finance-notes"><h3>可以先研究的費用</h3><div class="cost-chips"><span>學費與學校費用</span><span>住宿與生活</span><span>LSAT 與備考</span><span>申請費與 CAS</span><span>翻譯與文件</span><span>旅行／搬遷</span><span>保險</span></div></section></section>
 
-    <section class="view" id="view-schools"><div class="page-heading"><div><span class="overline">RESEARCH & COMPARE</span><h2>學校研究與比較</h2><p>先建立研究清單，再用自己的權重比較；排名與招生數據要標示年度及來源。</p></div><button class="button button-primary" id="addSchool">＋ 新增學校</button></div><div class="school-layout"><section class="card school-card"><div class="card-head"><div><h2>JD 目標校清單</h2><p>清單可調整；T14 不是固定不變的官方名單。</p></div><span class="pill" id="schoolCount"></span></div><div class="school-list" id="schoolList"></div></section><section class="card weights-card"><div class="card-head"><div><h2>我的比較權重</h2><p>總和自動正規化為 100%</p></div><button class="link-button" id="resetWeights">重設</button></div><div id="weightInputs"></div><div class="score-note">尚未輸入學校評分時，不會產生總分。所有評分都由你自行研究與確認。</div></section></div><section class="card data-note"><span>ⓘ</span><div><b>讓學校資料可追溯</b><p>Admission、Curriculum、Specialization、Career、Financial Aid、Application、Culture 等欄位都能記錄「資料年度、來源連結與更新日」。不同年度的 GPA／LSAT 中位數不要混在一起比較。</p></div></section></section>
+    <section class="view" id="view-schools"><div class="page-heading"><div><span class="overline">RESEARCH & COMPARE</span><h2>學校研究與比較</h2><p>先建立研究清單，再用自己的權重比較；排名與招生數據要標示年度及來源。</p></div><button class="button button-primary" id="addSchool">＋ 新增學校</button></div><div class="school-layout"><section class="card school-card"><div class="card-head"><div><h2>美國法學院研究清單</h2><p>清單可調整；T14 不是固定不變的官方名單。</p></div><span class="pill" id="schoolCount"></span></div><div class="school-list" id="schoolList"></div></section><section class="card weights-card"><div class="card-head"><div><h2>我的比較權重</h2><p>總和自動正規化為 100%</p></div><button class="link-button" id="resetWeights">重設</button></div><div id="weightInputs"></div><div class="score-note">尚未輸入學校評分時，不會產生總分。所有評分都由你自行研究與確認。</div></section></div><section class="card data-note"><span>ⓘ</span><div><b>讓學校資料可追溯</b><p>Admission、Curriculum、Specialization、Career、Financial Aid、Application、Culture 等欄位都能記錄「資料年度、來源連結與更新日」。不同年度的 GPA／LSAT 中位數不要混在一起比較。</p></div></section></section>
   </main>
 </div>
 <nav class="mobile-nav"><button class="active" data-view="overview"><span>◫</span>總覽</button><button data-view="roadmap"><span>↗</span>路線</button><button data-view="applications"><span>▤</span>申請</button><button data-view="finance"><span>＄</span>財務</button><button data-view="schools"><span>⌂</span>學校</button></nav>

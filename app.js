@@ -62,6 +62,7 @@ if (storedPlanVersion !== fresh.planVersion) {
   state.tasks = [...fresh.tasks, ...customTasks];
   state.applications = [...fresh.applications, ...customApplications];
   state.planVersion = fresh.planVersion;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 state.tasks = (state.tasks || []).map((task) => ({ kind: "roadmap", ...task }));
 const persist = () => {
