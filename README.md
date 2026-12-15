@@ -1,10 +1,10 @@
 # JD Compass
 
-JD Compass is a personal planning app for a five-year path from NTU Graduate Institute of Law and Interdisciplinary Studies toward U.S. JD applications. It currently supports the JD pathway only. The five years are relative labels; add calendar dates after confirming the actual study and application cycle.
+JD Compass is a personal planning app for the 2027–2032 path: take the NTU Graduate Institute of Law and Interdisciplinary Studies entrance exam in 2027, retake in 2028 if needed, study from 2028 through 2032, then choose between applying to Yale Law's LLM program and working to fund a U.S. JD. It keeps both 2032 options visible so the user can decide based on admission requirements, finances, and goals.
 
 ## What works in this milestone
 
-- Five-year roadmap with yearly and quarterly tasks, completion progress, priorities, and prerequisite links.
+- Calendar-year roadmap from 2027 through 2032 with exam/retake contingency, graduate study milestones, two U.S. law school pathways, quarterly tasks, progress, priorities, and prerequisite links.
 - Application checklist for essays, recommendation letters, transcripts, and school-specific tasks.
 - Budget calculator for tuition, living costs, LSAT preparation, applications, documents, travel, and insurance; funding sources can be added.
 - Editable law-school research list with admission metrics, curriculum and specialization notes, employment, financial aid, application requirements, culture, source URL, and data year.
@@ -38,8 +38,8 @@ The demo state is saved under the browser's `jd-compass-v1` localStorage key. Ex
 
 ## APP 操作過程（報告與展示）
 
-1. 開啟首頁「總覽」，先看五年路線完成率、下一個里程碑、待處理任務與預算摘要。初次開啟的內容是示範資料；LSAT 診斷測驗故意設為逾期，讓你能展示重新規劃。
-2. 進入「五年路線圖」，逐年查看 Q1–Q4 任務。按「新增任務」可設定第幾年、季度／月份、日期、優先級及前置任務；按鉛筆可編輯。勾選任務後，首頁和該年度進度會同步更新。尚未完成前置步驟時，系統會阻止完成後續任務。
+1. 開啟首頁「總覽」，查看 2027–2032 路線完成率、下一個里程碑、待處理任務與赴美財務摘要。
+2. 進入「2027–2032 升學路線圖」，逐年查看首考、未錄取時法務工作與再考、2028–2032 科法所修業，以及 2032 Yale LLM／工作存款後申請 JD 兩條路徑。新增任務時可選年度、季度、月份、日期、優先級及前置任務；未錄取備案屬條件式任務，若不適用可標記完成略過。
 3. 在總覽按「檢視重排建議」，查看逾期任務的新日期和理由。按「確認並套用」才會更改日期；按關閉則保留原排程。
 4. 進入「申請管理」，追蹤 Personal Statement、推薦信、成績單與學校 Essay。也可新增申請任務，並在清單中篩選待處理或已完成項目。
 5. 進入「財務規劃」，輸入學費、生活費、LSAT、申請、文件、旅行和保險預算，再新增獎學金／存款等資金來源，查看資金缺口。
@@ -65,7 +65,7 @@ The current rescheduler is a local rule-based preview, not a connected AI model.
 
 ## One-week delivery plan
 
-- **Day 1:** confirm JD-only scope, the five-year relative timeline, and data fields.
+- **Day 1:** confirm the 2027–2032 exam, graduate study, and LLM/JD pathway timeline.
 - **Day 2:** finish roadmap tasks, prerequisites, progress, and rescheduling interactions.
 - **Day 3:** finish application checklist and finance calculator.
 - **Day 4:** research a few priority schools and record year/source/URL; enter personal comparison weights.

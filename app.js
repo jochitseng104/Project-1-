@@ -12,45 +12,57 @@ const addDays = (date, days) => { const d = new Date(date); d.setDate(d.getDate(
 const formatDate = (value, options = { month: "numeric", day: "numeric" }) => value ? new Intl.DateTimeFormat("zh-TW", options).format(new Date(`${value}T00:00:00`)) : "尚未設定日期";
 const esc = (value = "") => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const yearMeta = [
-  { title: "打好基礎與探索方向", short: "基礎", detail: "穩定研究所課業、盤點法學與科技法興趣，建立英文與 LSAT 起點。", focus: ["研究所課業與 GPA", "英文閱讀與寫作", "LSAT 診斷測驗", "財務目標初估"] },
-  { title: "強化 LSAT 與學術履歷", short: "準備", detail: "建立規律備考節奏，累積研究、實習或其他能說明動機的經驗。", focus: ["LSAT 系統準備", "研究／實務經驗", "建立推薦人關係", "探索學校與專長"] },
-  { title: "完成考試並收斂選校", short: "定位", detail: "依模考與正式成績調整目標校，開始建立個人申請敘事與資金方案。", focus: ["完成 LSAT 考試", "初選 T14 目標校", "整理成績與經歷", "盤點獎學金策略"] },
-  { title: "完成申請材料並送件", short: "申請", detail: "準備 Essay、推薦信與正式文件，依各校截止日檢核並送出申請。", focus: ["Personal Statement 定稿", "推薦信與成績單", "各校補充 Essay", "分批完成送件"] },
-  { title: "比較結果並準備入學", short: "入學", detail: "比較錄取、成本與專長資源，完成資金、文件與出發前準備。", focus: ["比較錄取與資助方案", "確認就讀學校", "安排財務與住宿", "完成入學文件"] },
+  { label: "2027", title: "第一次考台大科法所", short: "首考", detail: "準備並參加第一次考試。若未錄取，進入法務相關工作，同時準備 2028 再考。", focus: ["盤點考科與備考起點", "建立每週讀書節奏", "報名並參加第一次考試", "準備法務工作備案"] },
+  { label: "2028", title: "第二次考試與入學", short: "再考／入學", detail: "若 2027 未錄取，第二次應考；錄取後報到，開始台大科法所修業。", focus: ["準備第二次考試", "確認錄取與報到", "安排入學與課程", "建立修業期間財務規劃"] },
+  { label: "2029", title: "科法所修業第 2 年", short: "修業 2", detail: "持續累積研究所成績、科技法研究與法律實務經驗。", focus: ["維持 GPA 與課程進度", "聚焦科技法／國際法研究", "累積研究或實務成果", "持續英文能力"] },
+  { label: "2030", title: "科法所修業第 3 年", short: "修業 3", detail: "深化研究方向，盤點 Yale LLM 與美國 JD 的入學條件、時程與成本。", focus: ["推進論文或研究計畫", "整理代表性作品", "研究 Yale LLM 要求", "估算 JD 學費與生活費"] },
+  { label: "2031", title: "科法所修業第 4 年", short: "修業 4", detail: "完成重要學業與研究成果，建立推薦人、英文文件與赴美資金方案。", focus: ["完成論文／學位進度檢核", "維繫推薦人關係", "準備英文履歷與寫作樣本", "比較 LLM 與 JD 路徑"] },
+  { label: "2032", title: "畢業與赴美路徑選擇", short: "LLM／JD", detail: "完成科法所學位後，依條件與財務選擇申請 Yale Law LLM，或先工作存款再準備美國 JD。", focus: ["完成學位與正式文件", "評估 Yale LLM 申請條件", "估算 JD 資金缺口", "選擇申請或工作存款主線"] },
 ];
 const classicTargets = ["Yale Law School", "Stanford Law School", "University of Chicago Law School", "Harvard Law School", "Columbia Law School", "University of Pennsylvania Carey Law School", "New York University School of Law", "University of Virginia School of Law", "UC Berkeley School of Law", "University of Michigan Law School", "Duke University School of Law", "Northwestern Pritzker School of Law", "Cornell Law School", "Georgetown University Law Center"];
 const defaults = () => ({
   tasks: [
-    { id: "m1", title: "完成 LSAT 診斷測驗並記錄基準分數", year: 1, quarter: "Q1", month: "", dueDate: iso(addDays(today, -2)), priority: "high", stage: "lsat", dependencyId: "", done: false, kind: "roadmap" },
-    { id: "m2", title: "建立每週英文閱讀與寫作時段", year: 1, quarter: "Q1", month: "", dueDate: "", priority: "medium", stage: "foundation", dependencyId: "", done: false, kind: "roadmap" },
-    { id: "m3", title: "整理台大科法所課程與研究方向", year: 1, quarter: "Q2", month: "", dueDate: "", priority: "medium", stage: "foundation", dependencyId: "", done: false, kind: "roadmap" },
-    { id: "m4", title: "比較 LSAT 備考資源與預算", year: 1, quarter: "Q2", month: "", dueDate: "", priority: "low", stage: "lsat", dependencyId: "m1", done: false, kind: "roadmap" },
-    { id: "m5", title: "完成 LSAT 備考計畫第一階段", year: 2, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "lsat", dependencyId: "m1", done: false, kind: "roadmap" },
-    { id: "m6", title: "建立科技法研究／實務作品紀錄", year: 2, quarter: "Q2", month: "", dueDate: "", priority: "medium", stage: "profile", dependencyId: "", done: false, kind: "roadmap" },
-    { id: "m7", title: "參加正式 LSAT 並檢視申請定位", year: 3, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "lsat", dependencyId: "m5", done: false, kind: "roadmap" },
-    { id: "m8", title: "建立 JD 目標學校初選清單", year: 3, quarter: "Q2", month: "", dueDate: "", priority: "medium", stage: "application", dependencyId: "m7", done: false, kind: "roadmap" },
-    { id: "m9", title: "Personal Statement 完成第一稿", year: 4, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "application", dependencyId: "m7", done: false, kind: "application", school: "通用材料" },
-    { id: "m10", title: "確認推薦人並提供申請資料包", year: 4, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "profile", dependencyId: "", done: false, kind: "application" },
-    { id: "m11", title: "完成各校 Essay 與文件檢核", year: 4, quarter: "Q2", month: "", dueDate: "", priority: "high", stage: "application", dependencyId: "m9", done: false, kind: "application" },
-    { id: "m12", title: "依申請週期送出 JD 申請", year: 4, quarter: "Q3", month: "", dueDate: "", priority: "high", stage: "submission", dependencyId: "m7", done: false, kind: "application" },
-    { id: "m13", title: "比較錄取結果、資助與就業方向", year: 5, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "transition", dependencyId: "m12", done: false, kind: "roadmap" },
-    { id: "m14", title: "完成入學、住宿與搬遷準備", year: 5, quarter: "Q2", month: "", dueDate: "", priority: "medium", stage: "transition", dependencyId: "m13", done: false, kind: "roadmap" },
+    { id: "m1", title: "盤點台大科法所考科、考古題與備考起點", year: 1, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "foundation", dependencyId: "", done: false, kind: "roadmap" },
+    { id: "m2", title: "建立 2027 第一次考試的每週準備計畫", year: 1, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "foundation", dependencyId: "m1", done: false, kind: "roadmap" },
+    { id: "m3", title: "報名並參加 2027 台大科法所考試", year: 1, quarter: "Q3", month: "", dueDate: "", priority: "high", stage: "submission", dependencyId: "m2", done: false, kind: "roadmap" },
+    { id: "m4", title: "依 2027 考試結果決定錄取入學或啟動備案", year: 1, quarter: "Q4", month: "", dueDate: "", priority: "high", stage: "transition", dependencyId: "m3", done: false, kind: "roadmap" },
+    { id: "m5", title: "若 2027 未錄取：投入法務相關工作並準備再考", year: 1, quarter: "Q4", month: "", dueDate: "", priority: "high", stage: "profile", dependencyId: "m4", done: false, kind: "roadmap" },
+    { id: "m6", title: "若需再考：參加 2028 台大科法所第二次考試", year: 2, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "submission", dependencyId: "", done: false, kind: "roadmap" },
+    { id: "m7", title: "確認錄取結果、報到與 2028 入學安排", year: 2, quarter: "Q2", month: "", dueDate: "", priority: "high", stage: "transition", dependencyId: "m4", done: false, kind: "roadmap" },
+    { id: "m8", title: "開始科法所修業，建立課程、GPA 與研究計畫", year: 2, quarter: "Q3", month: "", dueDate: "", priority: "high", stage: "foundation", dependencyId: "m7", done: false, kind: "roadmap" },
+    { id: "m9", title: "2029：維持 GPA 並累積科技法研究／實務成果", year: 3, quarter: "Q2", month: "", dueDate: "", priority: "medium", stage: "profile", dependencyId: "m8", done: false, kind: "roadmap" },
+    { id: "m10", title: "2030：深化研究方向並研究 Yale LLM 與 JD 條件", year: 4, quarter: "Q2", month: "", dueDate: "", priority: "medium", stage: "application", dependencyId: "m9", done: false, kind: "roadmap" },
+    { id: "m11", title: "2031：完成論文進度、建立推薦人與英文文件", year: 5, quarter: "Q2", month: "", dueDate: "", priority: "high", stage: "profile", dependencyId: "m10", done: false, kind: "roadmap" },
+    { id: "m12", title: "2032：完成科法所學位並整理正式成績與文件", year: 6, quarter: "Q1", month: "", dueDate: "", priority: "high", stage: "transition", dependencyId: "m11", done: false, kind: "roadmap" },
+    { id: "m13", title: "2032 路徑 A：確認 Yale Law LLM 資格、時程與申請材料", year: 6, quarter: "Q2", month: "", dueDate: "", priority: "high", stage: "application", dependencyId: "m12", done: false, kind: "application", school: "Yale Law School" },
+    { id: "m14", title: "2032 路徑 B：評估美國 JD 資金缺口，規劃法務工作存款與 LSAT", year: 6, quarter: "Q2", month: "", dueDate: "", priority: "high", stage: "lsat", dependencyId: "m12", done: false, kind: "roadmap" },
   ],
   applications: [
-    { id: "a1", title: "Personal Statement 第一稿", school: "通用材料", type: "Essay", dueDate: "", taskId: "m9", done: false },
-    { id: "a2", title: "推薦信推薦人確認", school: "通用材料", type: "推薦信", dueDate: "", taskId: "m10", done: false },
-    { id: "a3", title: "成績單與英文文件需求確認", school: "通用材料", type: "文件", dueDate: "", taskId: "", done: false },
-    { id: "a4", title: "各校補充 Essay 與截止日研究", school: "目標校研究", type: "研究", dueDate: "", taskId: "m11", done: false },
+    { id: "a1", title: "研究 Yale Law LLM 當年度資格、截止日與要求", school: "Yale Law School", type: "研究", dueDate: "", taskId: "m13", done: false },
+    { id: "a2", title: "整理科法所成績、論文摘要與英文履歷", school: "Yale Law School", type: "文件", dueDate: "", taskId: "m12", done: false },
+    { id: "a3", title: "確認推薦人及推薦信時程", school: "Yale Law School", type: "推薦信", dueDate: "", taskId: "m13", done: false },
+    { id: "a4", title: "若選 JD：追蹤 LSAT、CAS 與目標校申請時程", school: "美國 JD 路徑", type: "研究", dueDate: "", taskId: "m14", done: false },
   ],
   finance: { costs: { tuition: 0, living: 0, testPrep: 0, applications: 0, documents: 0, travel: 0, insurance: 0 }, funds: [] },
   schools: classicTargets.map((name, i) => ({ id: `s${i + 1}`, name, selected: true, rank: "", gpa: "", lsat: "", tuition: "", asOf: "", sourceUrl: "", scores: {} })),
   weights: { reputation: 20, techLaw: 25, employment: 20, aid: 20, location: 15 },
+  planVersion: 2,
 });
 let state;
 try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaults(); } catch { state = defaults(); }
 // Fill missing fields if the local schema changes while the app is being developed.
 const fresh = defaults();
+const storedPlanVersion = state.planVersion || 0;
 for (const key of Object.keys(fresh)) if (!state[key]) state[key] = fresh[key];
+if (storedPlanVersion !== fresh.planVersion) {
+  const legacyTaskIds = new Set(Array.from({ length: 14 }, (_, i) => `m${i + 1}`));
+  const legacyApplicationIds = new Set(["a1", "a2", "a3", "a4"]);
+  const customTasks = (state.tasks || []).filter((task) => !legacyTaskIds.has(task.id));
+  const customApplications = (state.applications || []).filter((item) => !legacyApplicationIds.has(item.id));
+  state.tasks = [...fresh.tasks, ...customTasks];
+  state.applications = [...fresh.applications, ...customApplications];
+  state.planVersion = fresh.planVersion;
+}
 state.tasks = (state.tasks || []).map((task) => ({ kind: "roadmap", ...task }));
 const persist = () => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -61,12 +73,13 @@ let selectedYear = 1, appFilter = "all", replanDraft = [];
 
 function toast(message) { const box = $("toast"); box.textContent = message; box.classList.add("show"); window.setTimeout(() => box.classList.remove("show"), 2300); }
 function taskById(id) { return state.tasks.find((task) => task.id === id); }
+function yearLabel(year) { return yearMeta[year - 1]?.label || `第 ${year} 年`; }
 function priorityLabel(value) { return ({ high: "高優先", medium: "中優先", low: "低優先" })[value] || "中優先"; }
 function isBlocked(task) { const dependency = task.dependencyId && taskById(task.dependencyId); return dependency && !dependency.done; }
 function setView(view) {
   document.querySelectorAll(".view").forEach((el) => el.classList.toggle("active", el.id === `view-${view}`));
   document.querySelectorAll("[data-view]").forEach((el) => el.classList.toggle("active", el.dataset.view === view));
-  const names = { overview: "早安，若棋", roadmap: "五年升學路線圖", applications: "申請管理", finance: "財務規劃", schools: "學校研究與比較" };
+  const names = { overview: "早安，若棋", roadmap: "2027–2032 升學路線圖", applications: "申請管理", finance: "赴美留學財務規劃", schools: "學校研究與比較" };
   $("viewTitle").textContent = names[view] || "JD Compass";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -75,7 +88,7 @@ function taskMarkup(task) {
   const late = !task.done && task.dueDate && task.dueDate < iso(today);
   const dep = task.dependencyId ? taskById(task.dependencyId) : null;
   const stages = { foundation: "基礎探索", lsat: "LSAT 準備", profile: "經歷與推薦", application: "申請材料", submission: "送出申請", transition: "入學準備" };
-  return `<div class="task-row"><button class="task-check ${task.done ? "checked" : ""}" data-complete="${esc(task.id)}" aria-label="切換完成狀態">${task.done ? "✓" : ""}</button><div class="task-copy"><b class="${task.done ? "done" : ""}">${esc(task.title)}${isBlocked(task) ? "　🔒" : ""}</b><small>第 ${task.year} 年 · ${task.quarter}${task.month ? ` · ${esc(task.month)}` : ""} · ${stages[task.stage] || "升學規劃"}${dep ? ` · 前置：${esc(dep.title)}` : ""}</small></div><span class="priority ${task.priority}">${priorityLabel(task.priority)}</span><span class="task-due ${late ? "late" : ""}">${late ? "已延誤" : task.dueDate ? formatDate(task.dueDate) : `第 ${task.year} 年`}</span></div>`;
+  return `<div class="task-row"><button class="task-check ${task.done ? "checked" : ""}" data-complete="${esc(task.id)}" aria-label="切換完成狀態">${task.done ? "✓" : ""}</button><div class="task-copy"><b class="${task.done ? "done" : ""}">${esc(task.title)}${isBlocked(task) ? "　🔒" : ""}</b><small>${yearLabel(task.year)} · ${task.quarter}${task.month ? ` · ${esc(task.month)}` : ""} · ${stages[task.stage] || "升學規劃"}${dep ? ` · 前置：${esc(dep.title)}` : ""}</small></div><span class="priority ${task.priority}">${priorityLabel(task.priority)}</span><span class="task-due ${late ? "late" : ""}">${late ? "已延誤" : task.dueDate ? formatDate(task.dueDate) : yearLabel(task.year)}</span></div>`;
 }
 function renderOverview() {
   const open = state.tasks.filter((task) => !task.done);
@@ -87,7 +100,7 @@ function renderOverview() {
   const costs = Object.values(state.finance.costs).reduce((sum, value) => sum + Number(value || 0), 0);
   const funds = state.finance.funds.reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
   const stats = [
-    ["五年任務完成", `${completed}`, "項", "↗", ""],
+    ["路線任務完成", `${completed}`, "項", "↗", ""],
     ["待處理任務", `${open.length}`, "項", "☷", "gold"],
     ["需要重新安排", `${late.length}`, "項", "⟳", "red"],
     ["目標學校清單", `${state.schools.filter((school) => school.selected).length}`, "所", "⌂", "blue"],
@@ -99,7 +112,7 @@ function renderOverview() {
   $("delayPill").textContent = late.length ? `${late.length} 項需檢視` : "彈性規劃";
   const next = state.tasks.filter((task) => !task.done).sort((a, b) => a.year - b.year || a.quarter.localeCompare(b.quarter))[0];
   $("nextMilestone").textContent = next ? next.title : "新增你的第一個里程碑";
-  $("nextMilestoneMeta").textContent = next ? `第 ${next.year} 年 · ${next.quarter} · ${priorityLabel(next.priority)}` : "從年度目標開始";
+  $("nextMilestoneMeta").textContent = next ? `${yearLabel(next.year)} · ${next.quarter} · ${priorityLabel(next.priority)}` : "從年度目標開始";
   renderYearStrip(); renderStageDetail();
   $("upcomingTasks").innerHTML = upcoming.length ? upcoming.map(taskMarkup).join("") : open.slice(0, 5).map(taskMarkup).join("") || `<div class="empty-state">目前沒有待處理任務</div>`;
   bindTaskButtons($("upcomingTasks"));
@@ -107,13 +120,13 @@ function renderOverview() {
 function renderYearStrip() {
   $("yearStrip").innerHTML = yearMeta.map((year, index) => {
     const n = index + 1, tasks = state.tasks.filter((task) => task.year === n), status = tasks.length && tasks.every((task) => task.done) ? "done" : "";
-    return `<button class="year-chip ${selectedYear === n ? "active" : ""} ${status}" data-year="${n}"><i>${n}</i><b>第 ${n} 年</b><small>${year.short}</small></button>`;
+    return `<button class="year-chip ${selectedYear === n ? "active" : ""} ${status}" data-year="${n}"><i>${n}</i><b>${esc(year.label)}</b><small>${year.short}</small></button>`;
   }).join("");
   $("yearStrip").querySelectorAll("[data-year]").forEach((button) => button.onclick = () => { selectedYear = Number(button.dataset.year); renderYearStrip(); renderStageDetail(); });
 }
 function renderStageDetail() {
   const meta = yearMeta[selectedYear - 1], tasks = state.tasks.filter((task) => task.year === selectedYear), progress = percentComplete(tasks);
-  $("stageDetail").innerHTML = `<div class="stage-top"><b>第 ${selectedYear} 年｜${meta.title}</b><span>${progress}% 完成</span></div><p class="stage-desc">${meta.detail}</p><div class="stage-goals">${meta.focus.map((focus) => `<span>${esc(focus)}</span>`).join("")}</div>`;
+  $("stageDetail").innerHTML = `<div class="stage-top"><b>${esc(meta.label)}｜${meta.title}</b><span>${progress}% 完成</span></div><p class="stage-desc">${meta.detail}</p><div class="stage-goals">${meta.focus.map((focus) => `<span>${esc(focus)}</span>`).join("")}</div>`;
 }
 function renderRoadmap() {
   $("roadmapYears").innerHTML = yearMeta.map((meta, index) => {
@@ -124,7 +137,7 @@ function renderRoadmap() {
       return `<div class="quarter"><b>${q} · ${group.filter((task) => task.done).length}/${group.length || 1} 完成</b>${labels}</div>`;
     }).join("");
     const blockedTasks = tasks.filter(isBlocked);
-    return `<article class="card year-card"><div class="year-card-top"><span class="year-number ${year > 1 ? "future" : ""}">${String(year).padStart(2, "0")}</span><div class="year-title"><b>第 ${year} 年｜${esc(meta.title)}</b><small>${esc(meta.detail)}</small></div><span class="year-progress">${pct}%</span></div><div class="quarter-grid">${quarters}</div>${blockedTasks.length ? `<div class="dep">依賴提醒：${blockedTasks.map((task) => `${esc(task.title)} 等待前置任務完成`).join("；")}</div>` : ""}</article>`;
+    return `<article class="card year-card"><div class="year-card-top"><span class="year-number ${year > 1 ? "future" : ""}">${esc(meta.label)}</span><div class="year-title"><b>${esc(meta.label)}｜${esc(meta.title)}</b><small>${esc(meta.detail)}</small></div><span class="year-progress">${pct}%</span></div><div class="quarter-grid">${quarters}</div>${blockedTasks.length ? `<div class="dep">依賴提醒：${blockedTasks.map((task) => `${esc(task.title)} 等待前置任務完成`).join("；")}</div>` : ""}</article>`;
   }).join("");
   bindTaskButtons($("roadmapYears"));
   $("roadmapYears").querySelectorAll("[data-edit-task]").forEach((button) => button.onclick = () => openTask(taskById(button.dataset.editTask)?.kind || "roadmap", taskById(button.dataset.editTask)));
@@ -170,9 +183,9 @@ function bindTaskButtons(container) {
 }
 function openTask(kind = "roadmap", task = null) {
   $("taskForm").reset(); $("taskModalTitle").textContent = task ? "編輯任務" : kind === "application" ? "新增申請任務" : "新增年度任務";
-  $("taskYear").innerHTML = [1, 2, 3, 4, 5].map((n) => `<option value="${n}">第 ${n} 年</option>`).join("");
+  $("taskYear").innerHTML = yearMeta.map((year, index) => `<option value="${index + 1}">${esc(year.label)}｜${esc(year.title)}</option>`).join("");
   $("taskYear").value = task?.year || selectedYear; $("taskTitle").value = task?.title || ""; $("taskQuarter").value = task?.quarter || "Q1"; $("taskMonth").value = task?.month || ""; $("taskDue").value = task?.dueDate || ""; $("taskPriority").value = task?.priority || "medium"; $("taskStage").value = task?.stage || (kind === "application" ? "application" : "foundation");
-  $("taskDependency").innerHTML = `<option value="">無</option>` + state.tasks.filter((item) => item.id !== task?.id).map((item) => `<option value="${esc(item.id)}">第 ${item.year} 年 · ${esc(item.title)}</option>`).join("");
+  $("taskDependency").innerHTML = `<option value="">無</option>` + state.tasks.filter((item) => item.id !== task?.id).map((item) => `<option value="${esc(item.id)}">${yearLabel(item.year)} · ${esc(item.title)}</option>`).join("");
   $("taskDependency").value = task?.dependencyId || ""; $("taskForm").dataset.editId = task?.id || ""; $("taskForm").dataset.kind = task?.kind || kind; $("modalBack").classList.add("open"); $("taskTitle").focus();
   $("taskSchool").innerHTML = `<option>通用材料</option>` + state.schools.filter((school) => school.selected).map((school) => `<option>${esc(school.name)}</option>`).join(""); $("taskSchool").value = task?.school || "通用材料";
 }
