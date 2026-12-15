@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The app stores one compact workspace document per signed-in user.
+    match /users/{userId}/appData/{workspaceId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Deny all paths not explicitly opened above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
